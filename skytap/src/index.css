@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@keyframes floatClouds {
+  from { transform: translateX(-200px); }
+  to { transform: translateX(120vw); }
+}
+
+.animate-cloud1 {
+  animation: floatClouds 20s linear infinite;
+}
+.animate-cloud2 {
+  animation: floatClouds 25s linear infinite;
+}
+.animate-cloud3 {
+  animation: floatClouds 30s linear infinite;
+}
+.animate-cloud4 {
+  animation: floatClouds 15s linear infinite;
+}
+
