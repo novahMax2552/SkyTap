@@ -1,20 +1,18 @@
 @import "tailwindcss";
-
 @keyframes floatClouds {
-  from { transform: translateX(-200px); }
+  from { transform: translateX(-300px); }
   to { transform: translateX(120vw); }
 }
 
-.animate-cloud1 {
-  animation: floatClouds 20s linear infinite;
+.animate-cloud1 { animation: floatClouds 40s linear infinite; }
+.animate-cloud2 { animation: floatClouds 55s linear infinite; }
+
+@keyframes miniCloud {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-120px) scale(0.8); opacity: 0; }
 }
-.animate-cloud2 {
-  animation: floatClouds 25s linear infinite;
-}
-.animate-cloud3 {
-  animation: floatClouds 30s linear infinite;
-}
-.animate-cloud4 {
-  animation: floatClouds 15s linear infinite;
+
+.animate-miniCloud {
+  animation: miniCloud 3s ease-out forwards;
 }
 

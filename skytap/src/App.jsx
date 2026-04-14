@@ -1,32 +1,62 @@
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 
 function App() {
+  const [miniClouds, setMiniClouds] = useState([]);
+
+  const handleTyping = () => {
+    const newCloud = {
+      id: Date.now(),
+      size: Math.floor(Math.random() * 25) + 20,
+      offset: Math.floor(Math.random() * 120) - 60,
+    };
+    setMiniClouds([...miniClouds, newCloud]);
+
+    setTimeout(() => {
+      setMiniClouds((clouds) => clouds.filter((c) => c.id !== newCloud.id));
+    }, 3000);
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-300 via-blue-400 to-blue-200 relative overflow-hidden">
-      {/* Barre de navigation */}
+    <div className="min-h-screen bg-gradient-to-b from-blue-300 via-blue-400 to-blue-500 relative overflow-hidden">
       <Navbar />
 
-      {/* Nuages animés */}
-      <div className="absolute inset-0">
-        <div className="cloud w-40 h-20 bg-white rounded-full absolute top-20 left-[-200px] animate-cloud1"></div>
-        <div className="cloud w-60 h-28 bg-white rounded-full absolute top-40 left-[-250px] animate-cloud2"></div>
-        <div className="cloud w-32 h-16 bg-white rounded-full absolute top-60 left-[-180px] animate-cloud3"></div>
-        <div className="cloud w-48 h-24 bg-white rounded-full absolute top-80 left-[-140px] animate-cloud4"></div>
-      </div>
+      {/* Soleil minimaliste */}
+      <div className="absolute top-12 left-12 w-24 h-24 bg-yellow-200 rounded-full shadow-lg blur-sm"></div>
 
-      {/* Zone de frappe */}
+      {/* Zone centrale */}
       <main className="flex flex-col items-center justify-center flex-grow relative z-10">
-        <h1 className="text-4xl font-bold text-blue-700 mb-6">Bienvenue sur SkyTap</h1>
-        <p className="text-lg text-blue-700 mb-4">Tapez le texte ci-dessous aussi vite que possible :</p>
+        <h1 className="text-4xl font-semibold text-white mb-4">
+          Bienvenue sur SkyTap
+        </h1>
+        <p className="text-base text-blue-100 mb-6 font-light">
+          Tapez le texte ci-dessous aussi vite que possible :
+        </p>
 
-        <div className="bg-white shadow-lg rounded-lg p-6 w-[600px]">
-          <p className="text-gray-700 mb-4">
+        {/* Bulle flottante géante */}
+        <div className="relative bg-white/10 backdrop-blur-lg shadow-2xl rounded-full p-12 w-[800px] border border-white/20 transition-shadow duration-300 focus-within:shadow-blue-300">
+          <p className="text-white/80 mb-6 font-light text-center">
             Le ciel est vaste et infini, tapez ces mots pour commencer votre entraînement.
           </p>
           <textarea
-            className="w-full h-32 border border-blue-400 rounded-lg p-4 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            onInput={handleTyping}
+            className="w-full h-40 bg-transparent border border-white/30 rounded-lg p-6 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-300"
             placeholder="Commencez à taper ici..."
           ></textarea>
+
+          {/* Mini nuages générés */}
+          {miniClouds.map((cloud) => (
+            <div
+              key={cloud.id}
+              className="absolute bg-white rounded-full shadow-md animate-miniCloud"
+              style={{
+                width: cloud.size,
+                height: cloud.size,
+                bottom: "40px",
+                left: `calc(50% + ${cloud.offset}px)`,
+              }}
+            ></div>
+          ))}
         </div>
       </main>
     </div>
